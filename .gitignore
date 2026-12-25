@@ -1,0 +1,6 @@
+# Secrets locaux (clés de test pawaPay…) : ne jamais versionner ni publier
+.secrets/
+.env
+.env.*
+node_modules
+dist

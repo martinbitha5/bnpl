@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Design tokens. Structure studied on a reference BNPL site (dark night canvas,
+ * very light display weights, floating pill nav); colours and fonts are Goblaire's own. */
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", ui-sans-serif, sans-serif;
+
+  --color-night: #0E0F1A;    /* page canvas */
+  --color-night-2: #171827;  /* raised surface */
+  --color-night-3: #22243A;  /* borders, hover */
+  --color-paper: #F7F6F3;    /* light sections */
+  --color-ink: #12131C;      /* text on light */
+  --color-muted: #6B6D78;
+  --color-line: #E6E4DF;
+  --color-sun: #F26B1D;      /* primary action */
+  --color-sun-2: #FF8A45;
+  --color-sun-3: #FFD9C2;
+  --color-tint: #FFF1E7;
+  --color-leaf: #2ABC7A;     /* success / paid */
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-night font-sans text-white antialiased; font-size: 18px; line-height: 1.45; }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+/* Display type: light weight, tight tracking. */
+.display-xl { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(44px, 7vw, 84px); }
+.display-lg { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(34px, 4.6vw, 52px); }
+.display-md { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; font-size: clamp(26px, 3vw, 34px); }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[17px] font-medium transition duration-200; }
+@utility btn-sun { @apply btn bg-sun text-white hover:bg-sun-2; }
+@utility btn-light { @apply btn bg-white text-ink hover:bg-white/85; }
+@utility btn-ghost { @apply btn border border-white/25 text-white hover:border-white/60; }
+@utility btn-dark { @apply btn bg-ink text-white hover:bg-ink/85; }
+
+/* Glass card used across the dark pages. */
+.glass { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(14px); }
+
+/* Warm glow behind heroes. */
+.glow { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; }
+
+/* Scroll reveal. */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.anim-rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.anim-rise-2 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .15s both; }
+.anim-rise-3 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .3s both; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.anim-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.anim-fade { animation: fade .45s ease both; }
+
+input[type=range] { accent-color: var(--color-sun); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .anim-rise, .anim-rise-2, .anim-rise-3, .anim-float, .marquee, .anim-fade { animation: none; }
+}
